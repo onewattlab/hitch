@@ -1,0 +1,6 @@
+urbanist.woff2 is a subset of Urbanist (Latin characters only), converted to WOFF2.
+
+Copyright 2021 The Urbanist Project Authors (https://github.com/coreyhu/Urbanist)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
