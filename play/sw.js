@@ -1,6 +1,6 @@
 // Hitch offline support (made by tools/build_site.py)
-const CACHE = 'hitch-ad1cd73d24';
-const FILES = ["./", "assets/index-BNGnrlsf.js", "fonts/Fredoka.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
+const CACHE = 'hitch-f9bb2ffa82';
+const FILES = ["./", "assets/index-BXJKUxhr.js", "fonts/Fredoka.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,11 +19,12 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(page ? fresh(req) : saved(req));
 });
 
-// the page: the network first (giving up after 4s on a weak signal), then the saved copy
+// the page: the network first, always checked with the server so a new version shows up at once (giving up
+// after 4s on a weak signal), then the saved copy
 async function fresh(req) {
   const cache = await caches.open(CACHE);
   try {
-    const res = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(no, 4000))]);
+    const res = await Promise.race([fetch(req, { cache: "no-cache" }), new Promise((_, no) => setTimeout(no, 4000))]);
     if (res.ok) cache.put('./', res.clone());
     return res;
   } catch (err) {
