@@ -203,6 +203,7 @@ footer .small { font-size: 13px; opacity: 0.8; flex-basis: 100%; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .button.quiet { background: #fff; color: var(--text); text-shadow: none; }
 .button.quiet:hover { color: var(--text); background: #fff6e0; }
+.button.quiet svg { filter: none; width: 22px; height: 22px; }
 .soon { font-size: 14px; font-weight: 600; color: var(--muted); }
 .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .controls .card h4 { color: var(--teal-light); }
