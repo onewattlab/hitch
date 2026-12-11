@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/urbanist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=34e2afcd">
+  <link rel="stylesheet" href="style.css?v=43eb68a1">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
       </div>
       <div class="phones" aria-hidden="true">
         <div class="device"><img src="images/title.webp" width="390" height="844" alt=""></div>
-        <div class="device"><img src="images/night.webp" width="390" height="844" alt=""></div>
+        <div class="device"><video poster="video/hitch-loop-poster.webp" width="390" height="844" autoplay muted loop playsinline preload="auto"><source src="video/hitch-loop.webm" type="video/webm"><source src="video/hitch-loop.mp4" type="video/mp4"></video></div>
       </div>
     </div>
   </section>
@@ -188,5 +188,6 @@
   </div>
 </footer>
 
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });</script>
 </body>
 </html>

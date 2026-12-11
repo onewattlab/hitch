@@ -99,6 +99,7 @@ img { display: block; max-width: 100%; height: auto; }
   box-shadow: 0 10px 0 #2d2340, 0 30px 60px -30px rgba(45, 35, 64, 0.6);
 }
 .device img { border-radius: 25px; }
+.device video { display: block; width: 100%; height: auto; border-radius: 25px; background: #86d65e; }
 .device.tablet { border-width: 12px; border-radius: 30px; }
 .device.tablet img { border-radius: 18px; }
 
