@@ -1,6 +1,6 @@
 // Hitch offline support (made by tools/build_site.py)
-const CACHE = 'hitch-9a1cd3819a';
-const FILES = ["./", "assets/index-CBkHM5-Y.js", "assets/web-BOoPOlVk.js", "assets/web-CcItCTEl.js", "assets/web-DpF7hZMJ.js", "assets/web-S1St-6oN.js", "fonts/Fredoka.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
+const CACHE = 'hitch-9a0754a5d5';
+const FILES = ["./", "assets/index-CWkNF1Tq.js", "assets/web-DCN_MkRx.js", "assets/web-DMFfEWD_.js", "assets/web-LDKjoVc5.js", "assets/web-mVXnORdi.js", "fonts/Fredoka.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -14,7 +14,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // (only the game's own files: the games list and other games' icons, elsewhere on the site, stay live)
+  if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
   const page = req.mode === 'navigate' || req.destination === 'document';
   e.respondWith(page ? fresh(req) : saved(req));
 });
