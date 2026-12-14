@@ -1,6 +1,6 @@
 // Hitch offline support (made by tools/build_site.py)
-const CACHE = 'hitch-940a0f3a5d';
-const FILES = ["./", "assets/index-B9k14197.js", "assets/web-BhWBNyMs.js", "assets/web-Cfs4YgVP.js", "assets/web-DSqFK3qF.js", "assets/web-LGTzCDvS.js", "fonts/Fredoka.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
+const CACHE = 'hitch-9a1cd3819a';
+const FILES = ["./", "assets/index-CBkHM5-Y.js", "assets/web-BOoPOlVk.js", "assets/web-CcItCTEl.js", "assets/web-DpF7hZMJ.js", "assets/web-S1St-6oN.js", "fonts/Fredoka.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
