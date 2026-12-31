@@ -23,7 +23,7 @@
   <style>
     .hero .wrap { grid-template-columns: 1fr 1.15fr; }
     figure { margin: 0; }
-    figure img { width: 100%; background: #0b0a0e; border: 8px solid #0b0a0e; border-radius: 22px; box-shadow: 0 6px 0 var(--frame); }
+    figure img, figure video { display: block; width: 100%; height: auto; box-sizing: border-box; background: #0b0a0e; border: 8px solid #0b0a0e; border-radius: 22px; box-shadow: 0 6px 0 var(--frame); }
     .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
     @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
@@ -63,7 +63,7 @@
           <li>Vibration and memory card saves</li>
         </ul>
       </div>
-      <figure><img src="images/midnight-marina.webp" width="1280" height="960" alt="Backing a boat down a slipway at night, by headlights, lamp posts and a lighthouse"></figure>
+      <figure><video src="video/hitch-ps2.mp4" poster="video/hitch-ps2-poster.webp" width="960" height="720" autoplay muted loop playsinline preload="auto" aria-label="Launching a boat at night, crossing a busy road and launching a yacht"></video></figure>
     </div>
   </section>
 
@@ -139,5 +139,6 @@
     <p class="small">Unofficial homebrew, not made, licensed or approved by Sony. PlayStation is a trademark of Sony Interactive Entertainment.</p>
   </div>
 </footer>
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });</script>
 </body>
 </html>
